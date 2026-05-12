@@ -1,0 +1,172 @@
+# chinese-humanizer
+
+> 中文文本去机械化与自然化改写 Skill。  
+> 目标不是“骗过 AI 检测器”，而是系统清除中文 AI 写作中常见的空泛、模板化、口号化、过度平滑和事实稀薄问题，使文本更像经过真人认真审稿后的版本。
+
+## 1. 这个仓库是什么？
+
+`chinese-humanizer` 是一个面向中文写作，尤其是中文学术写作和 SCI 中文底稿润色的 AI 写作清理 skill。
+
+它参考了：
+
+- [`blader/humanizer`](https://github.com/blader/humanizer) 的 skill 架构与 29 类 AI 写作模式；
+- Wikipedia 中关于 AI 写作迹象和 AI cleanup 的公开整理；
+- 中文科研写作中常见的“模板化、口号化、假大空、过度拔高、机械衔接”等问题。
+
+本 skill 更适合处理：
+
+- 中文 SCI 手稿底稿；
+- 硕博论文正文；
+- 中文摘要、引言、讨论、结论；
+- 项目申报书；
+- 公众号/说明文中过于机械的 AI 文本；
+- ChatGPT、Claude、DeepSeek 等模型生成后需要二次人类化编辑的中文段落。
+
+## 2. 核心原则
+
+本 skill 不鼓励伪造“人类痕迹”，也不用于规避学术诚信审查。它的目标是提高文本质量：
+
+1. 不编造事实、数据、引用、文献、机制或案例。
+2. 不改变原意、结论、术语和逻辑边界。
+3. 不把学术文本改成口语化散文。
+4. 删除空泛评价，保留有信息量的判断。
+5. 减少模板化连接词和口号式表达。
+6. 让文本具有真人作者的取舍感、节奏感和责任边界。
+
+## 3. 仓库结构
+
+```text
+chinese-humanizer/
+├── SKILL.md                         # skill 主文件
+├── README.md                        # 仓库说明
+├── LICENSE                          # MIT license with attribution
+├── .gitignore
+├── examples/
+│   ├── input_ai_style.txt            # 示例：AI 味较重的中文文本
+│   └── output_humanized.md           # 示例：改写后的自然中文版本
+└── prompts/
+    └── one_click_prompt.md           # 可直接复制使用的一键调用提示词
+```
+
+## 4. 安装方式
+
+### 方式 A：Claude Code / Claude Skills 本地安装
+
+把整个仓库克隆到本地：
+
+```bash
+git clone https://github.com/yhny9311-bot/chinese-humanizer.git
+```
+
+然后将 `SKILL.md` 放入 Claude skills 目录，例如：
+
+```bash
+mkdir -p ~/.claude/skills/chinese-humanizer
+cp chinese-humanizer/SKILL.md ~/.claude/skills/chinese-humanizer/SKILL.md
+```
+
+如果你是在 Windows 上使用 Git Bash，可以使用类似路径：
+
+```bash
+mkdir -p ~/.claude/skills/chinese-humanizer
+cp ./SKILL.md ~/.claude/skills/chinese-humanizer/SKILL.md
+```
+
+### 方式 B：作为你的“王朝 skill 系统”的一个模块
+
+建议放入你的 polish / 翰林院 类模块，而不是 strategize / 中书省 类模块。
+
+它适合承担：
+
+- 去 AI 腔；
+- 去口号化；
+- 去模板化；
+- 去空泛评价；
+- 中文 SCI 底稿自然化；
+- 终稿前语言脱模。
+
+不建议让它承担：
+
+- 文献真实性审查；
+- 研究创新性判断；
+- 方法学重构；
+- 新机制生成；
+- 无依据补充讨论。
+
+## 5. 一键调用模板
+
+```text
+请调用 chinese-humanizer skill，对下面这段中文进行中度改写。要求：
+
+1. 保留原意、数据、术语和段落功能；
+2. 删除 AI 味、口号化、模板化表达；
+3. 不新增文献、数据、案例或机制解释；
+4. 改成可以放入 SCI 中文底稿的自然学术表达；
+5. 输出“主要问题 + 可直接替换版本 + 修改要点”。
+
+原文：
+[粘贴文本]
+```
+
+如果只想要最终稿：
+
+```text
+请调用 chinese-humanizer skill，只输出可直接替换的最终中文版本。不要解释修改过程。要求保留原意、数据和术语，不新增任何事实。
+```
+
+## 6. 适合处理的问题类型
+
+### 6.1 内容模式
+
+- 空泛拔高：具有重要意义、提供新视角、发挥关键作用；
+- 泛化结论：为相关研究提供参考、为政策制定提供依据；
+- 机制虚化：可能与……有关、受多因素共同影响；
+- 讨论复述结果：把 Results 换个说法再说一遍；
+- 结尾套话：未来仍需进一步研究、具有广阔应用前景。
+
+### 6.2 语言模式
+
+- 高频套词：显著、重要、复杂、系统、综合、协同、优化；
+- 机械连接：此外、同时、因此、值得注意的是、综上所述；
+- 过度对称：不仅……而且……；一方面……另一方面……；
+- 四字词堆叠：统筹推进、协同治理、精准施策、提质增效；
+- 模糊归因：已有研究表明、专家认为、普遍认为。
+
+### 6.3 风格模式
+
+- 段落过于整齐；
+- 每段都以宏大背景开头；
+- 每句都在强调重要性；
+- 语气永远正确、平滑、没有取舍；
+- 作者判断不清楚，责任边界模糊。
+
+## 7. 示例
+
+输入见：
+
+```text
+examples/input_ai_style.txt
+```
+
+输出示例见：
+
+```text
+examples/output_humanized.md
+```
+
+## 8. 维护建议
+
+建议后续继续扩展三个文件：
+
+```text
+patterns/academic_patterns.md
+patterns/policy_patterns.md
+patterns/social_media_patterns.md
+```
+
+其中，`academic_patterns.md` 可以专门整理 SCI 中文底稿中最常见的 AI 味表达；`policy_patterns.md` 可以整理申报书、汇报材料中的口号化表达；`social_media_patterns.md` 可以整理公众号、小红书、设计说明中的“假情绪”和“假生活感”。
+
+## 9. License
+
+MIT.  
+This project is adapted with attribution from [`blader/humanizer`](https://github.com/blader/humanizer).
